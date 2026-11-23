@@ -1,6 +1,5 @@
 
 import bombastic.Controller;
-import bombastic.Model;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;

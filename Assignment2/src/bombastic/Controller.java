@@ -18,19 +18,15 @@ public class Controller {
         this.model = new Model();
 
         MainMenuController mainMenuController = new MainMenuController(this::setState);
-
         Region mainMenu = mainMenuController.getView();
-
+        
+        SettingsMenuController settingsMenuController = new SettingsMenuController(model, this::setState);
+        Region settingsMenu = settingsMenuController.getView();
+        
         GameController gameController = new GameController(this::setState);
-
         Region gameMenu = gameController.getView();
 
-        SettingsMenuController settingsMenuController = new SettingsMenuController(model, this::setState);
-
-        Region settingsMenu = settingsMenuController.getView();
-
         ChatMenuController chatMenuController = new ChatMenuController(this::setState);
-
         Region chatMenu = chatMenuController.getView();
 
         view = new View(mainMenu, gameMenu, settingsMenu, chatMenu).build();

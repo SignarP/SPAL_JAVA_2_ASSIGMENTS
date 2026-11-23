@@ -14,13 +14,16 @@ public class GameController {
     public GameController(Consumer<State> changeState) {
         this.changeState = changeState;
         model = new GameModel();
-        view = new GameView(this::openMainMenu);
+        view = new GameView(this::openMainMenu, model::reset, model);
         gameLoop = new GameLoop(model, view);
 
         view.visibleProperty().addListener((observable, oldValue, visible) -> {
             if (visible) {
+                model.reset();
+                view.requestFocus();
                 gameLoop.start();
             } else {
+                model.stopPlayers();
                 gameLoop.stop();
             }
         });

@@ -20,7 +20,6 @@ public class SettingsMenuView extends StackPane {
     private final ComboBox<String> backgroundBox;
     private final ComboBox<String> arenaBox;
     private final Button exitButton;
-    private final VBox layout;
 
     public SettingsMenuView(Runnable exit, Runnable bg1, Runnable bg2,
                             Runnable bg3, Runnable arena1, Runnable arena2,
@@ -42,6 +41,7 @@ public class SettingsMenuView extends StackPane {
                 "Background 2",
                 "Background 3"
         );
+        
         backgroundBox.setValue("Background 1");
         backgroundBox.setPrefWidth(250);
         backgroundBox.setOnAction(_ -> {
@@ -69,7 +69,7 @@ public class SettingsMenuView extends StackPane {
         exitButton.setPrefHeight(40);
         exitButton.setOnAction(_ -> exit.run());
 
-        layout = new VBox(
+        VBox layout = new VBox(
                 20,
                 title,
                 backgroundLabel,
@@ -87,7 +87,4 @@ public class SettingsMenuView extends StackPane {
         getChildren().add(layout);
     }
 
-    public VBox getLayout() {
-        return layout;
-    }
 }

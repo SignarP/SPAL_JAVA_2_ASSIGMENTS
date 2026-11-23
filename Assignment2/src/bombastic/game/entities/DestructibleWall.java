@@ -4,9 +4,14 @@ import javafx.scene.image.Image;
 
 public class DestructibleWall extends TileEntity {
 
-    private static final Image IMAGE = loadImage("/resources/assets/terrain/crate.png");
+    public DestructibleWall(double x, double y, double size, Image image) {
+        super(x, y, size, image, true);
+    }
 
-    public DestructibleWall(double x, double y, double size) {
-        super(x, y, size, IMAGE, true);
+    @Override
+    public void interact(Entity other) {
+        if (other instanceof Explosion) {
+            markForRemoval();
+        }
     }
 }

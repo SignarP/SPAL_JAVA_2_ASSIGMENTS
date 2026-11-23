@@ -4,9 +4,7 @@ import javafx.scene.image.Image;
 
 public class Wall extends TileEntity {
 
-    private static final Image IMAGE = loadImage("/resources/assets/terrain/wall.png");
-
-    public Wall(double x, double y, double size) {
-        super(x, y, size, IMAGE, true);
+    public Wall(double x, double y, double size, Image image) {
+        super(x, y, size, image, true);
     }
 }

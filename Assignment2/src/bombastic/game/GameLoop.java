@@ -8,11 +8,8 @@ public class GameLoop extends AnimationTimer {
 
     private final GameModel model;
     private final GameView view;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor(task -> {
-        Thread thread = new Thread(task, "game-loop");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private final ExecutorService executor =
+            Executors.newFixedThreadPool(CollisionDetection.WORKER_COUNT);
 
     private long lastTime = -1;
 
@@ -31,7 +28,10 @@ public class GameLoop extends AnimationTimer {
     public void handle(long currentTime) {
         double dt = lastTime == -1 ? 0 : (currentTime - lastTime) / 1_000_000_000.0;
         lastTime = currentTime;
-        executor.execute(() -> model.update(dt));
+        model.update(dt);
+        model.processCollisions(CollisionDetection.findCollisions(model.getEntities(), executor));
+        model.removeDeadEntities();
+        model.checkGameEnd();
         view.render(model.getEntities());
     }
 }

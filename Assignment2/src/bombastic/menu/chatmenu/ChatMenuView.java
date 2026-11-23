@@ -27,7 +27,6 @@ public class ChatMenuView extends StackPane {
     private final TextField messageInput;
     private final HBox inputArea;
     private final VBox userArea;
-    private final BorderPane layout;
 
     public ChatMenuView(
             ChatMenuModel model,
@@ -65,7 +64,7 @@ public class ChatMenuView extends StackPane {
         inputArea = new HBox(10, messageInput, sendButton, exitButton);
         inputArea.setAlignment(Pos.CENTER);
 
-        layout = new BorderPane();
+        BorderPane layout = new BorderPane();
         layout.setPadding(new Insets(20));
         layout.setTop(title);
         layout.setCenter(messages);
@@ -78,10 +77,6 @@ public class ChatMenuView extends StackPane {
 
         setPadding(new Insets(30));
         getChildren().add(layout);
-    }
-
-    public BorderPane getLayout() {
-        return layout;
     }
 
     public String getMessageInput() {
