@@ -8,8 +8,7 @@ public class GameLoop extends AnimationTimer {
 
     private final GameModel model;
     private final GameView view;
-    private final ExecutorService executor =
-            Executors.newFixedThreadPool(CollisionDetection.WORKER_COUNT);
+    private final ExecutorService executor = Executors.newCachedThreadPool();
 
     private long lastTime = -1;
 
