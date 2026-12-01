@@ -30,7 +30,7 @@ public class MainMenuController {
     }
 
     private void openChat() {
-        changeState.accept(State.CHAT_MENU_ACTIVE);
+        changeState.accept(State.LOGIN_MENU_ACTIVE);
     }
 
     private void openSettings() {

@@ -8,17 +8,20 @@ public class View extends StackPane {
     private final Region mainMenu;
     private final Region gameMenu;
     private final Region settingsMenu;
+    private final Region loginMenu;
     private final Region chatMenu;
 
     public View(
             Region mainMenu,
             Region gameMenu,
             Region settingsMenu,
+            Region loginMenu,
             Region chatMenu) {
         this.mainMenu = mainMenu;
         this.gameMenu = gameMenu;
         this.settingsMenu = settingsMenu;
         this.chatMenu = chatMenu;
+        this.loginMenu = loginMenu;
     }
 
     public View build() {
@@ -26,6 +29,7 @@ public class View extends StackPane {
                 mainMenu,
                 gameMenu,
                 settingsMenu,
+                loginMenu,
                 chatMenu
         );
         return this;
@@ -36,5 +40,6 @@ public class View extends StackPane {
         gameMenu.setVisible(state == State.GAME_MENU_ACTIVE);
         settingsMenu.setVisible(state == State.SETTINGS_MENU_ACTIVE);
         chatMenu.setVisible(state == State.CHAT_MENU_ACTIVE);
+        loginMenu.setVisible(state == State.LOGIN_MENU_ACTIVE);
     }
 }

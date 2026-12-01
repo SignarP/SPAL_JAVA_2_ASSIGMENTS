@@ -5,6 +5,7 @@ import bombastic.game.GameController;
 import bombastic.menu.mainmenu.MainMenuController;
 import bombastic.menu.settingsmenu.SettingsMenuController;
 import bombastic.menu.chatmenu.ChatMenuController;
+import bombastic.menu.loginmenu.LoginMenuController;
 
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -28,8 +29,12 @@ public class Controller {
 
         ChatMenuController chatMenuController = new ChatMenuController(this::setState);
         Region chatMenu = chatMenuController.getView();
+        
+        LoginMenuController loginMenuController = new LoginMenuController(chatMenuController, this::setState);
+        Region loginMenu = loginMenuController.getView();
+        
 
-        view = new View(mainMenu, gameMenu, settingsMenu, chatMenu).build();
+        view = new View(mainMenu, gameMenu, settingsMenu, loginMenu, chatMenu).build();
 
         mainMenu.backgroundProperty().bind(model.backgroundProperty());
         settingsMenu.backgroundProperty().bind(model.backgroundProperty());

@@ -6,15 +6,8 @@ import javafx.collections.FXCollections;
 
 public class ChatMenuModel {
 
-    private final SimpleListProperty<String> users =
-            new SimpleListProperty<>(FXCollections.observableArrayList(
-                    "Signar",
-                    "Niels",
-                    "Christian"
-            ));
-
-    private final SimpleStringProperty messages =
-            new SimpleStringProperty("");
+    private final SimpleListProperty<String> users = new SimpleListProperty<>(FXCollections.observableArrayList());
+    private final SimpleStringProperty messages = new SimpleStringProperty("");
 
     public SimpleListProperty<String> usersProperty() {
         return users;
@@ -26,5 +19,13 @@ public class ChatMenuModel {
 
     public void addMessage(String message) {
         messages.set(messages.get() + message + "\n");
+    }
+
+    public void setUsers(String[] usernames) {
+        users.setAll(usernames);
+    }
+
+    public void clearMessages() {
+        messages.set("");
     }
 }

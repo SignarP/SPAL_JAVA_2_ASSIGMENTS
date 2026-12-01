@@ -3,6 +3,12 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Launch Chat Server",
+            "request": "launch",
+            "mainClass": "server.ServerApp"
+        },
+        {
+            "type": "java",
             "name": "Launch Bombastic",
             "request": "launch",
             "mainClass": "Main",
