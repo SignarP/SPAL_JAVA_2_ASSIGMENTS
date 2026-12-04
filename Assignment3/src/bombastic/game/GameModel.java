@@ -46,9 +46,36 @@ public class GameModel {
     private static final int BLUE_PLAYER = 3;
     private static final int RED_PLAYER = 4;
 
-    private static final int[][] MAP = {
+    private static final int[][] MAP1 = {
         {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
         {1, 4, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 0, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 0, 0, 2, 0, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 0, 2, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 3, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+    };
+
+    private static final int[][] MAP2 = {
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 0, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 0, 0, 2, 0, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 0, 2, 1},
+        {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
+        {1, 4, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 3, 1},
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+    };
+    private static final int[][] MAP3 = {
+        {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+        {1, 4, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 4, 1},
         {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
         {1, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 1},
         {1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1},
@@ -64,11 +91,13 @@ public class GameModel {
     private final List<Entity> entityView = Collections.unmodifiableList(entities);
     private RedPlayer redPlayer;
     private BluePlayer bluePlayer;
+    private int[][] currentMap;
     private final Random random = new Random();
     private boolean gameOver;
     private String gameResult;
 
-    public GameModel() {
+    public GameModel(String arena) {
+        setCurrentMap(arena);
         initializeArena();
     }
 
@@ -158,6 +187,15 @@ public class GameModel {
         initializeArena();
     }
 
+    public void setCurrentMap(String arena) {
+        currentMap = switch (arena) {
+            case "Arena 1" -> MAP1;
+            case "Arena 2" -> MAP2;
+            case "Arena 3" -> MAP3;
+            default -> throw new IllegalArgumentException("Unknown arena: " + arena);
+        };
+    }
+
     public boolean keyPressed(KeyCode key) {
         boolean redHandled = redPlayer.keyPressed(key);
         boolean blueHandled = bluePlayer.keyPressed(key);
@@ -176,11 +214,11 @@ public class GameModel {
     }
 
     private void initializeArena() {
-        for (int row = 0; row < MAP.length; row++) {
-            for (int column = 0; column < MAP[row].length; column++) {
+        for (int row = 0; row < currentMap.length; row++) {
+            for (int column = 0; column < currentMap[row].length; column++) {
                 double x = column * TILE_SIZE;
                 double y = row * TILE_SIZE;
-                int tileType = MAP[row][column];
+                int tileType = currentMap[row][column];
 
                 entities.add(new Floor(x, y, TILE_SIZE, GRASS_IMAGE));
 

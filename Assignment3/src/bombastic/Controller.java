@@ -24,7 +24,7 @@ public class Controller {
         SettingsMenuController settingsMenuController = new SettingsMenuController(model, this::setState);
         Region settingsMenu = settingsMenuController.getView();
         
-        GameController gameController = new GameController(this::setState);
+        GameController gameController = new GameController(model.arenaProperty(), this::setState);
         Region gameMenu = gameController.getView();
 
         ChatMenuController chatMenuController = new ChatMenuController(this::setState);

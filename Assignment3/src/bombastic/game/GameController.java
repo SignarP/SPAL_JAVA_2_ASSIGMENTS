@@ -2,6 +2,7 @@
 package bombastic.game;
 
 import bombastic.State;
+import javafx.beans.property.SimpleStringProperty;
 import java.util.function.Consumer;
 
 public class GameController {
@@ -11,9 +12,11 @@ public class GameController {
     private final Consumer<State> changeState;
     private final GameLoop gameLoop;
 
-    public GameController(Consumer<State> changeState) {
+    public GameController(SimpleStringProperty selectedArena, Consumer<State> changeState) {
         this.changeState = changeState;
-        model = new GameModel();
+        model = new GameModel(selectedArena.get());
+        selectedArena.addListener((observable, oldArena, newArena) ->
+                model.setCurrentMap(newArena));
         view = new GameView(this::openMainMenu, model::reset, model);
         gameLoop = new GameLoop(model, view);
 

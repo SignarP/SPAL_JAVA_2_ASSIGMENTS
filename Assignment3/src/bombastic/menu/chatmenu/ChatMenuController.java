@@ -58,6 +58,8 @@ public class ChatMenuController {
                         model.setUsers(payload.split(","));
                     }
                 }
+                case LOGIN -> {
+                }
             }
         });
     }
